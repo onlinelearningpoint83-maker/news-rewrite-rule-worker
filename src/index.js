@@ -120,6 +120,10 @@ const WORDS_BN = {
   "ছোট": "ক্ষুদ্র",
   "প্রধান": "মুখ্য",
   "মুখ্য": "প্রধান",
+  "নতুন": "নতুনতর",
+  "প্রস্তুত": "তৈরি",
+  "দুয়ার": "দরজা",
+  "দরজা": "দুয়ার",
   "বেশি": "অতিরিক্ত",
 };
 
@@ -251,6 +255,9 @@ function rotateClauses(sentence, rng, probability) {
   const punct = m[2] || "";
   const parts = body.split(",").map((s) => s.trim()).filter(Boolean);
   if (parts.length < 2) return sentence;
+  // Only rotate when the first segment is a real clause (>= 4 words),
+  // not a short appositive fragment — avoids dangling clause endings.
+  if (parts[0].split(/\s+/).filter(Boolean).length < 4) return sentence;
   if (rng() > probability) return sentence;
   const first = parts.shift();
   parts.push(first);
