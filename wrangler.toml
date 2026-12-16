@@ -1,0 +1,10 @@
+name = "news-rewrite-rule-worker"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# NO AI binding needed — this Worker is 100% rule-based and runs on the
+# Cloudflare Workers free plan.
+#
+# Optional shared secret (recommended):
+#   wrangler secret put REWRITE_SECRET
+# then set the same value in Admin > Web Setup > News Rewrite Setup.

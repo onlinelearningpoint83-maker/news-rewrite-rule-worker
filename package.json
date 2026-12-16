@@ -1,0 +1,15 @@
+{
+  "name": "news-rewrite-rule-worker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rule-based (no AI) news rewrite Worker for Cloudflare free plan: synonym replacement + sentence restructuring",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^3.0.0"
+  }
+}
